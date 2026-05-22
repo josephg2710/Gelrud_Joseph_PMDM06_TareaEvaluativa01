@@ -1,0 +1,41 @@
+.resultado {
+  text-align: center;
+  margin-top: 24px;
+
+  h1 {
+    font-size: 1.6rem;
+    font-weight: bold;
+    margin-bottom: 0;
+  }
+
+  h2 {
+    font-size: 3.5rem;
+    font-weight: bold;
+    margin: 0;
+    color: var(--ion-color-primary);
+  }
+
+  img {
+    width: 100px;
+    height: 100px;
+  }
+
+  .descripcion {
+    font-size: 1.2rem;
+    color: #555;
+    text-transform: capitalize;
+    margin-top: 0;
+  }
+
+  .detalles {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+    font-size: 1rem;
+    color: #444;
+    background: #f4f4f4;
+    border-radius: 12px;
+    padding: 16px;
+  }
+}

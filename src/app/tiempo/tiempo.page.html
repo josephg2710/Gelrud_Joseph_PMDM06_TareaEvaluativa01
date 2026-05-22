@@ -1,0 +1,42 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title>🌤️ El Tiempo</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <ion-searchbar
+    [(ngModel)]="ciudad"
+    placeholder="Escribe una ciudad..."
+    (keyup.enter)="buscar()"
+    animated="true">
+  </ion-searchbar>
+
+  <ion-button expand="block" (click)="buscar()" [disabled]="cargando">
+    <ion-icon name="search-outline" slot="start"></ion-icon>
+    Buscar
+  </ion-button>
+
+  <div *ngIf="cargando" class="ion-text-center ion-margin-top">
+    <ion-spinner name="crescent"></ion-spinner>
+  </div>
+
+  <ion-text color="danger" *ngIf="error">
+    <p class="ion-text-center ion-margin-top">{{ error }}</p>
+  </ion-text>
+
+  <div *ngIf="datos" class="resultado">
+    <h1>{{ datos.name }}, {{ datos.sys.country }}</h1>
+    <img [src]="icono" [alt]="datos.weather[0].description" />
+    <h2>{{ datos.main.temp | number:'1.0-0' }}°C</h2>
+    <p class="descripcion">{{ datos.weather[0].description | titlecase }}</p>
+    <div class="detalles">
+      <span>💧 Humedad: {{ datos.main.humidity }}%</span>
+      <span>🌬️ Viento: {{ datos.wind.speed }} m/s</span>
+      <span>🌡️ Sensación: {{ datos.main.feels_like | number:'1.0-0' }}°C</span>
+      <span>👁️ Visibilidad: {{ (datos.visibility / 1000) | number:'1.0-1' }} km</span>
+    </div>
+  </div>
+
+</ion-content>

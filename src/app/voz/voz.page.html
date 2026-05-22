@@ -1,0 +1,50 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>VOZ</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+
+  <ion-button
+    expand="block"
+    (click)="iniciarVoz()"
+    color="primary"
+    [disabled]="escuchando">
+    <ion-icon name="mic-outline" slot="start"></ion-icon>
+    {{ escuchando ? 'Escuchando...' : 'Iniciar reconocimiento de voz' }}
+  </ion-button>
+
+  <ion-text color="medium">
+    <p class="ion-text-center ion-padding-top">{{ statusMsg }}</p>
+  </ion-text>
+
+  <div *ngIf="fotoUrl" class="foto-container">
+    <img [src]="fotoUrl" alt="Foto tomada" />
+
+    <div class="botones-foto">
+      <ion-button expand="block" color="success" (click)="guardarFoto()">
+        <ion-icon name="save-outline" slot="start"></ion-icon>
+        Guardar foto
+      </ion-button>
+
+      <!-- Botón Share API nativa -->
+      <ion-button expand="block" color="tertiary" (click)="compartirFoto()">
+        <ion-icon name="share-outline" slot="start"></ion-icon>
+        Compartir foto
+      </ion-button>
+    </div>
+  </div>
+
+  <ion-toast
+    [isOpen]="toastAbierto"
+    [message]="toastMsg"
+    [color]="toastColor"
+    [duration]="3000"
+    (didDismiss)="toastAbierto = false">
+  </ion-toast>
+
+</ion-content>

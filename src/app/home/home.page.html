@@ -1,0 +1,42 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Home</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">Home</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <!-- Card VOZ -->
+  <ion-card class="voz-card" (click)="irAVoz()">
+    <ion-card-content class="voz-card-content">
+      <ion-icon name="mic-outline" class="voz-icon"></ion-icon>
+      <h2>VOZ</h2>
+      <p>Reconocimiento de voz y cámara</p>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Card LEAFLET -->
+  <ion-card class="mapa-card" (click)="irAMapa()">
+    <ion-card-content class="voz-card-content">
+      <ion-icon name="map-outline" class="voz-icon"></ion-icon>
+      <h2>LEAFLET</h2>
+      <p>Mapa interactivo con ruta desde Madrid</p>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Card TIEMPO -->
+  <ion-card class="tiempo-card" (click)="irATiempo()">
+    <ion-card-content class="voz-card-content">
+      <ion-icon name="cloud-outline" class="voz-icon"></ion-icon>
+      <h2>TIEMPO</h2>
+      <p>Consulta el tiempo de cualquier ciudad</p>
+    </ion-card-content>
+  </ion-card>
+
+</ion-content>

@@ -1,0 +1,82 @@
+ion-content {
+  --overflow: hidden;
+}
+
+#contenedor-mapa {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+#mapa {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.zoom-controls {
+  position: absolute;
+  bottom: 32px;
+  right: 16px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.zoom-btn {
+  width: 44px;
+  height: 44px;
+  font-size: 22px;
+  font-weight: 500;
+  background: white;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  color: #333;
+
+  &:active {
+    background: #f0f0f0;
+  }
+}
+
+.ruta-info {
+  position: absolute;
+  bottom: 32px;
+  left: 16px;
+  z-index: 1000;
+  background: white;
+  border-radius: 10px;
+  padding: 10px 14px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ruta-texto {
+  font-size: 15px;
+  font-weight: 500;
+  color: #333;
+}
+
+.compartir-btn {
+  background: none;
+  border: none;
+  padding: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+
+  &:active {
+    background: #f0f0f0;
+  }
+}
